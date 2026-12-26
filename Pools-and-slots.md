@@ -95,8 +95,12 @@ tool](Measure-a-build#use-the-sy-authoring-tool) measures these numbers for you.
   pinned to the same building can stand on different floors.
 - A `Count` above 1 is an error, as all would stand on the same spot.
 - The slope and the `GroundOffset` don't count for it.
-- **`its Offset puts the grid far outside this structure`:** most often a sign is wrong or two axes are swapped: `y` is
-  up and `-z` is forward. The slot is used as written, so if you mean it, leave it.
+
+`/sy errors` can list this:
+
+| Error or warning | What it means and what to do |
+| --- | --- |
+| **Warning:** `its Offset puts the grid far outside …` | Most often a sign is wrong or two axes are swapped: `y` is up and `-z` is forward. The slot is used as written, so if you mean it, leave it |
 
 ### Pinned to the ground: beside its parent
 

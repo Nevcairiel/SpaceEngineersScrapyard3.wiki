@@ -16,15 +16,6 @@ nobody else sees them in the chat. Only an admin can use them.
 
 - Others get one refusal, and after that no answer in the same session of the server, also when they join again.
 - Whoever is made an admin can use the commands at once.
-- `the Scrapyard engine is not running in this session; the server's log says why` means that Scrapyard failed to start.
-  Look for `Scrapyard: error:` in the log of the server. If the reason is a missing file or a script that didn't load,
-  download the mod again. If it is about the settings, [repair them](Settings#repair-the-settings). Anything else is
-  a fault in Scrapyard: report it on its Workshop page, with these lines.
-
-**Errors and warnings.** An answer that starts with `ERROR` means that the command failed. `WARNING` means that it
-worked, but that something needs your attention. In both cases a red or yellow line in the lower half of the screen
-points to the chat for 3 seconds. It doesn't show while you have hidden the HUD (Tab). The answer in chat is there all
-the same.
 
 **Ids.** You name a theme or a structure by its id. `/sy content` puts a list of them into your clipboard. Paste it into
 an editor. Each line begins with the id of the mod, a `/` and the id of the item, such as `ScrapyardExample/Farm`.
@@ -47,6 +38,20 @@ ends in `…`. A command that gets no answer at all may be too long itself. That
 
 **The time in front of an answer** is a setting of the game for all chat. `/timestamp off` and `/timestamp on` change
 it, for you only.
+
+## Errors and warnings
+
+An answer that starts with `ERROR` means that the command failed. `WARNING` means that it worked, but that something
+needs your attention. In both cases a red or yellow line in the lower half of the screen points to the chat for 3
+seconds. It doesn't show while you have hidden the HUD (Tab). The answer in chat is there all the same.
+
+These are about Scrapyard itself:
+
+| Message | What it means and what to do |
+| --- | --- |
+| `the Scrapyard engine is not running in this session; the server's log says why` | Scrapyard failed to start. Look for `Scrapyard: error:` in the log of the server. If the reason is a missing file or a script that didn't load, download the mod again. If it is about the settings, [repair them](Settings#repair-the-settings). Anything else is a fault in Scrapyard: report it on its Workshop page, with these lines |
+| `the director is not running in this session` | Only the director failed to start. The log of the server says why, as above |
+| `Errors found. /sy errors for details, /sy content for mods.` | It shows when an admin joins a world whose content or settings had errors at the load. Mere warnings don't cause it. `/sy errors` lists each one with its mod, its file and what to do |
 
 ## Place a cluster
 
@@ -208,9 +213,6 @@ If they are live, travel on, or remove some, which then also count for ten minut
 **After `off`** a cluster whose grids are already being built is finished. One that is still looking for a place is
 given up. The pauses run on. **After `on`** nothing comes at once. Each player's turn comes within 15 seconds.
 
-`the director is not running in this session` means that it failed to start. The log of the server [says
-why](Commands).
-
 ## Reports in the clipboard
 
 Some commands put a longer text into your clipboard instead of the chat, such as `/sy diagnostics`, `/sy errors`,
@@ -219,24 +221,19 @@ the screen, paste the text into an editor. The game doesn't tell whether the cop
 text.
 
 - **A new copy command replaces one that is still on its way.** So does a mistake in a command.
-- **After an error or `Report timed out`** repeat the command.
-- **`Reports busy`** means that the server has other reports to do. Repeat the command a little later.
-- **`Reports unavailable. Retry once connected.`** can come right after joining. Wait a few seconds. If it stays,
-  Scrapyard failed to start. The log of the server [says why](Commands).
 - **`/sy errors` with nothing to list** says `No errors or warnings.` in the chat and copies nothing.
-- **`Report exceeds 240 KiB`** means that you get nothing of it. Of the settings, ask for one group with
-  `/sy settings <group>`, such as `/sy settings Director`. The errors and warnings are also in the log of the server,
-  from the start of the world. The ids of a mod's content are in its files. If `/sy diagnostics` is too long, only
-  `/sy director` is left, which shows how you stand yourself.
+
+| Message | What it means and what to do |
+| --- | --- |
+| `Report timed out` | Repeat the command, as after any other error |
+| `Reports busy` | The server has other reports to do. Repeat the command a little later |
+| `Reports unavailable. Retry once connected.` | It can come right after joining. Wait a few seconds. If it stays, Scrapyard failed to start, and [the log of the server says why](#errors-and-warnings) |
+| `Report exceeds 240 KiB` | You get nothing of it. Of the settings, ask for one group with `/sy settings <group>`, such as `/sy settings Director`. The errors and warnings are also in the log of the server, from the start of the world. The ids of a mod's content are in its files. If `/sy diagnostics` is too long, only `/sy director` is left, which shows how you stand yourself |
 
 **Before you post a report in public:** `/sy diagnostics` has the names of the players, and for those who are offline
 the number of their identity in this world. Take the names out if your players don't want them there. No report has
 Steam ids. A value that looks like a path on a disk or a web address shows as `[path withheld]`. The log of the server
 has the full text.
-
-**`Errors found. /sy errors for details, /sy content for mods.`** shows when an admin joins a world whose content or
-settings had errors at the load. Mere warnings don't cause it. `/sy errors` lists each one with its mod, its file and
-what to do.
 
 The pages for authors have more on content and on measuring your own builds: [Inspect a loaded
 world](Try-your-content#inspect-a-loaded-world), [the SY Authoring

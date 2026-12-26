@@ -51,13 +51,16 @@ there is nothing that you could place. Press Esc or choose slot 0 on the toolbar
 
 - **The first thing in view counts,** up to 150 m from the camera. Blocks without collision let the click through. If
   something is in the way, move or look from another side.
-- **Two surfaces meet under the crosshair** means that two builds are equally close there. Aim farther from the edge.
 - **Everything joined by a rotor, piston, hinge or wheel counts as one grid,** whichever part of it you click. A
   connector or a locked landing gear doesn't join, so a ship locked to a deck is a grid of its own.
 - **Pick a child outside the parent's group:** parent and child are joined by a rotor, piston, hinge or wheel. Separate
   them, or make both one prefab.
 - It works on foot, from a cockpit, through a camera block, in third person and as a spectator.
-- **Measurement busy** means that you clicked faster than the server answers. Wait a moment and click again.
+
+| Message | What to do |
+| --- | --- |
+| **Two surfaces meet under the crosshair** | Two builds are equally close there. Aim farther from the edge |
+| **Measurement busy** | You clicked faster than the server answers. Wait a moment and click again |
 
 ### Use the values of a definition
 

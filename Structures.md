@@ -50,10 +50,11 @@ If the front is wrong, correct it on the structure:
   </Structure>
   ```
 
-**`the prefab has several blocks that are equally good to take its orientation from, and they face different ways`:**
-the first in the file is used, and the message names it. Set `Up` and `Forward` on the structure to choose. In the game
-you can also mark the one you mean as the main cockpit or main Remote Control and save the prefab again. A `Yaw` doesn't
-settle it, as it turns from the first.
+`/sy errors` can list this:
+
+| Error or warning | What it means and what to do |
+| --- | --- |
+| **Warning:** `the prefab has several blocks that are equally good to take its orientation from, and they face different ways` | The first in the file is used, and the message names it. Set `Up` and `Forward` on the structure to choose. In the game you can also mark the one you mean as the main cockpit or main Remote Control and save the prefab again. A `Yaw` doesn't settle it, as it turns from the first |
 
 **The axes** are the game's own. Seen from the grid, `x` is to the right, `y` is up, and `-z` is forward. So `z="-3"` is
 3 m in front.
@@ -138,18 +139,18 @@ hinges, pistons or wheels stays dynamic. A vehicle has no static grid.
 
 - **`ForceStatic="true"`** makes the base static if the prefab was saved without one. The base is the grid from which
   all others hang by rotors, hinges, pistons or wheels.
-- **`ForceStatic: the prefab has … grids that no other grid holds`:** a grid that stands on locked landing gear, or
-  hangs on a connector or merge block, counts as a grid of its own. A train car parked on a bridge is one. Then
-  Scrapyard can't tell which grid is the base. A processing rule that removes a rotor or hinge can cause it too. Make
-  the base grid a station in the prefab itself and leave `ForceStatic` out.
 - A small grid can't be static.
 - **Dynamic parts of a building must be above the ground.** The game pushes a dynamic grid out of the ground, which can
   break it. As a building is sunk by 0.5 m at least, a small grid of it has to start 0.5 m or more above the bottom of
   the building. Where uneven ground would reach it, the building isn't placed.
-- **`a small grid` or `a large dynamic grid of this static structure reaches … m below the ground on flat terrain`:**
-  raise the part in the prefab. If a `GroundOffset` below `-0.5` sinks the structure, a smaller depth can help too. A
-  small grid is checked again at every place. A large dynamic one isn't, so put it higher: 0.5 m plus
-  `MaxHeightVariation` above the bottom keeps it out of the ground everywhere.
+
+`/sy errors` can list this:
+
+| Error or warning | What it means and what to do |
+| --- | --- |
+| **Error:** `ForceStatic: the prefab has … grids that no other grid holds` | A grid that stands on locked landing gear, or hangs on a connector or merge block, counts as a grid of its own. A train car parked on a bridge is one. Then Scrapyard can't tell which grid is the base. A processing rule that removes a rotor or hinge can cause it too. Make the base grid a station in the prefab itself and leave `ForceStatic` out |
+| **Warning:** `a small grid of this static structure reaches … m below the ground on flat terrain` | Raise the part in the prefab. If a `GroundOffset` below `-0.5` sinks the structure, a smaller depth can help too. A small grid is checked again at every place |
+| **Warning:** `a large dynamic grid of this static structure reaches … m below the ground on flat terrain` | The same, but a large grid isn't checked again at every place. So put it higher: 0.5 m plus `MaxHeightVariation` above the bottom keeps it out of the ground everywhere |
 
 ## Let a grid lie in several ways
 

@@ -146,15 +146,18 @@ others of the set stay:
 
 ## Warnings about loot
 
-- `none of the structures that can get this loot has a block the rule names`: check `Type` and `Subtype` of the rule. If
-  they are right, the set may be named by the wrong structure or theme.
-- `its Weight is 0, so it is never picked`: the datapad can never come. Give it a weight, or take it out.
-- `the datapad set has no entries` and `every entry of the datapad set has a Weight of 0`: the rule gives no datapads.
-  Look for errors in the set, or give its datapads a weight.
-- `the set has no rule that can be used, so it fills nothing`: something names this loot set, but it has no rules left.
-  If there are errors about its rules, correct those first.
-- A block type that the game doesn't have gives a warning and matches nothing. It may belong to a block mod that isn't
-  loaded. A container type that is missing or has no items costs the rule.
+`/sy errors` can list this:
+
+| Warning | What it means and what to do |
+| --- | --- |
+| `none of the structures that can get this loot has a block the rule names` | Check `Type` and `Subtype` of the rule. If they are right, the set may be named by the wrong structure or theme |
+| `its Weight is 0, so it is never picked` | The datapad can never come. Give it a weight, or take it out |
+| `the datapad set has no entries` | The rule gives no datapads. Look for errors in the set |
+| `every entry of the datapad set has a Weight of 0` | The rule gives no datapads. Give those of the set a weight |
+| `the set has no rule that can be used, so it fills nothing` | Something names this loot set, but it has no rules left. If there are errors about its rules, correct those first |
+
+A block type that the game doesn't have gives a warning and matches nothing. It may belong to a block mod that isn't
+loaded. A container type that is missing or has no items costs the rule.
 
 ## Check loot rules
 
@@ -197,11 +200,10 @@ it. Going once through Inspect cancels the choice and brings the last scan back.
 In chat, use `/sy loot preview` or `/sy loot overlaps` for a grid that Scrapyard has placed. For another build name the
 set each time, for example `/sy loot preview MyMod/BasicLoot`. The short name is enough if only one mod has it.
 
-- **Selection unavailable.** means that a part of Scrapyard failed to start in this world. Load the world again. If it
-  comes back, it is no fault of your content: report it on Scrapyard's Workshop page, with the lines that have
-  `Scrapyard: error:` in the game's log, which is the server's if you play on one. The newest `SpaceEngineers_….log` in
-  `%AppData%\SpaceEngineers` is that of your own game.
-- **Scrolling too fast. Try again.** Turn the wheel by one notch again.
+| Message | What it means and what to do |
+| --- | --- |
+| **Selection unavailable.** | A part of Scrapyard failed to start in this world. Load the world again. If it comes back, it is no fault of your content: report it on Scrapyard's Workshop page, with the lines that have `Scrapyard: error:` in the game's log, which is the server's if you play on one. The newest `SpaceEngineers_….log` in `%AppData%\SpaceEngineers` is that of your own game |
+| **Scrolling too fast. Try again.** | Turn the wheel by one notch again |
 
 ### Read the result
 

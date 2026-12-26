@@ -122,11 +122,13 @@ it, but no `/` or `,`, and no spaces around it.
 
 - A name written in a profile or in `Defaults` belongs to the mod that wrote it, whoever takes the value.
 - To use another mod's structure with other settings, define a structure of your own for the same prefab.
-- **`this mod uses content of mod 'X', which is not loaded`** comes once for each missing mod, however many places need
-  it. What needs the mod is not used. A structure or loot rule that only takes its loot or datapads from it stays and
-  gets none. Load that mod, or take the references out. If you meant no other mod, look for a `/` in the name.
-  `whose content is not used (see its error)` means that the mod is there but has an error that costs it all its
-  content.
+
+`/sy errors` can list this:
+
+| Error or warning | What it means and what to do |
+| --- | --- |
+| **Error:** `this mod uses content of mod 'X', which is not loaded` | What needs the mod is not used. A structure or loot rule that only takes its loot or datapads from it stays and gets none. Load that mod, or take the references out. If you meant no other mod, look for a `/` in the name. The error comes once for each missing mod, however many places need it |
+| **Error:** `this mod uses content of mod 'X', whose content is not used (see its error)` | The mod is there but has an error that costs it all its content. Correct that one first |
 
 **Add to another mod's pool or theme** with `Mode="Extend"`. An add-on with one more shed doesn't copy the pool:
 

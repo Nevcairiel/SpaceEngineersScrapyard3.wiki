@@ -35,10 +35,11 @@ names a faction that is missing or can't own grids, the line comes a second time
 valid then. `/sy errors` has the same errors and warnings for reading in the game. Most of them are for the author of
 the content.
 
-**`this mod has the same manifest Id as the mod '…', which is loaded before it`:** the id that a content mod gives
-itself stands in two mods. Only the first of the two in the world's mod list is used. Often the same mod is there twice,
-as a local copy and from the Workshop. Take one of them out. If they are different mods, one of the authors has to
-change the id.
+One of them is for you:
+
+| Error | What it means and what to do |
+| --- | --- |
+| `this mod has the same manifest Id as the mod '…', which is loaded before it` | The id that a content mod gives itself stands in two mods. Only the first of the two in the world's mod list is used. Often the same mod is there twice, as a local copy and from the Workshop. Take one of them out. If they are different mods, one of the authors has to change the id |
 
 ### Messages about grids
 
@@ -56,26 +57,39 @@ first reason is also in the answer. The other messages always come.
 
 ### Messages about the search for a place
 
-In the log they come only with debug on. The first also stands behind `last:` in `/sy diagnostics`.
+In the log they come only with debug on.
 
-- `no site in 96 candidates: players 2, clusters 0, grids 5, safezones 0, the ground 89`: no place was good. Each number
-  is how many places were refused for that reason. A single line like this is normal. If a theme never finds a place,
-  look at the highest number:
-  - `the ground`: the terrain is too rough for that theme. Raise `Director.MaxCandidatesPerJob`. If that doesn't help,
-    the theme needs flatter land than there is, and only its author can change that.
-  - `players` or `grids`: many players or much building around the player. It gets better when they travel on. Else
-    lower `Director.MinPlayerDistance` or `Director.MinGridClearance`.
-  - `clusters`: the ground around is full of clusters. [Remove some](Commands#remove-a-cluster), whose places are
-    free again after ten minutes, or let the player travel on.
-  - `safezones`: large safe zones lie around the player. Nothing helps but to travel on.
-- `earlier rejections: …, the ground 5, less complete 2`: a place was found, so nothing needs doing. Before it, 5 places
-  failed for the ground, and 2 had room for no more grids than the one that was built.
+**When no place was good,** the log has this line. It also stands behind `last:` in `/sy diagnostics`:
+
+```text
+no site in 96 candidates: players 2, clusters 0, grids 5, safezones 0, the ground 89
+```
+
+Each number is how many places were refused for that reason. A single line like this is normal. If a theme never finds
+a place, look at the highest number:
+
+| Highest number | What it means and what to do |
+| --- | --- |
+| `the ground` | The terrain is too rough for that theme. Raise `Director.MaxCandidatesPerJob`. If that doesn't help, the theme needs flatter land than there is, and only its author can change that |
+| `players` or `grids` | Many players or much building around the player. It gets better when they travel on. Else lower `Director.MinPlayerDistance` or `Director.MinGridClearance` |
+| `clusters` | The ground around is full of clusters. [Remove some](Commands#remove-a-cluster), whose places are free again after ten minutes, or let the player travel on |
+| `safezones` | Large safe zones lie around the player. Nothing helps but to travel on |
+
+**When a place was found,** nothing needs doing. The log can have this line about the places before it:
+
+```text
+earlier rejections: …, the ground 5, less complete 2
+```
+
+Here 5 places failed for the ground, and 2 had room for no more grids than the one that was built.
 
 ### Messages about loot
 
 With debug on, each cluster gets a line when its containers are done:
 
-`Scrapyard: loot: cluster 12: 5 filled, 1 left, 2 datapads`
+```text
+Scrapyard: loot: cluster 12: 5 filled, 1 left, 2 datapads
+```
 
 - **filled:** containers that were chosen and got something.
 - **left:** containers that were chosen and got nothing. They were already full or stocked, are gone, were claimed by a
@@ -85,10 +99,12 @@ With debug on, each cluster gets a line when its containers are done:
 - **`, 1 datapads left out`**: a datapad was drawn, but mostly its container got nothing. It isn't put into another one.
 - **`, ended before its loot was done`**: the cluster was removed or claimed first.
 
-Errors about loot are in the log without debug too. `no usable container type '<name>'` comes once for each cluster and
-name. A mod with this container type is missing, or the type has no items. Look at the required items on the Workshop
-page of the content mod and add what is missing, or tell its author. An error that names one block concerns only that
-block. The others are still filled.
+Errors about loot are in the log without debug too:
+
+| Error | What it means and what to do |
+| --- | --- |
+| `no usable container type '<name>'` | A mod with this container type is missing, or the type has no items. Look at the required items on the Workshop page of the content mod and add what is missing, or tell its author. It comes once for each cluster and name |
+| An error that names one block | It concerns only that block. The others are still filled |
 
 ### The list of clusters can't be read
 

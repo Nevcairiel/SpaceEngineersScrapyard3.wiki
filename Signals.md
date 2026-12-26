@@ -36,10 +36,10 @@ its own, as long as the beacon works. Switch the beacon off or grind it down.
 the middle of the screen than they should: at 70 % by 30 % of their distance from the middle. Straight ahead they are
 right. A mod can't correct this. Setting the option to 100 % does.
 
-**No markers at all,** though signals are on:
+**No markers at all,** though signals are on: look into the logs.
 
-- The player's game may have another version of Scrapyard than the server. The log of the player's own game then has
-  `incompatible signal protocol from server`, or that of the server `incompatible signal protocol from client`. [Update
-  the mod](Install-and-set-up#install-it) on both and join again.
-- The log of the server says `signal set exceeds 64 messages`: there are thousands of clusters around the player that
-  nobody has visited. Lower `Signals.VisibleRange`, or remove some of them.
+| Message | What it means and what to do |
+| --- | --- |
+| `incompatible signal protocol from server`, in the log of the player's own game | The player's game has another version of Scrapyard than the server. [Update the mod](Install-and-set-up#install-it) on both and join again |
+| `incompatible signal protocol from client`, in the log of the server | The same |
+| `signal set exceeds 64 messages`, in the log of the server | There are thousands of clusters around the player that nobody has visited. Lower `Signals.VisibleRange`, or remove some of them |

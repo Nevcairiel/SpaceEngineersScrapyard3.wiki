@@ -101,9 +101,11 @@ The game keeps a binary copy of each prefab file next to it, with the ending `.s
 and does not notice that the `.sbc` was changed. After you edit a prefab file, delete the `.sbcB5` beside it and load
 the world again.
 
-**`is not as it was measured at load`:** a prefab has other grids or another number of blocks than when the world was
-loaded, and the structure is left out. The file was changed while the world was running, or another mod changed the
-prefab. Load the world again. If it comes back, use a copy of the prefab under another name.
+If a grid doesn't come, the reason in the answer or in the [world log](Logs-and-messages#logs) can be this:
+
+| Reason | What it means and what to do |
+| --- | --- |
+| `the prefab '…' is not as it was measured at load` | The prefab has other grids or another number of blocks than when the world was loaded, and the structure is left out. The file was changed while the world was running, or another mod changed the prefab. Load the world again. If it comes back, use a copy of the prefab under another name |
 
 ## What loads without a warning and still doesn't work
 
