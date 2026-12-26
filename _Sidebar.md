@@ -3,7 +3,7 @@
 **For admins**
 
 - [Install and set up](Install-and-set-up)
-- [Where clusters appear and how long they stay](Where-clusters-appear-and-how-long-they-stay)
+- [Clusters](Clusters)
 - [Signals](Signals)
 - [Settings](Settings)
 - [Commands](Commands)

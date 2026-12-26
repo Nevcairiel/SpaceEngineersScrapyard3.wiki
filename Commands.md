@@ -98,7 +98,7 @@ stands:
 
 **When `/sy structure` is refused** and the answer says that no owner is named, the mod of the structure names no
 faction for grids that are placed alone. Place a theme that uses the structure. If the faction isn't in the world, see
-[Factions and block limits](Where-clusters-appear-and-how-long-they-stay#factions-and-block-limits).
+[Factions and block limits](Clusters#factions-and-block-limits).
 
 **The same seed, theme and place give the same cluster** as long as the content mods and the ground are the same. The
 place must have all its digits. A GPS entry rounds them, and a grid that only just had room can then stand elsewhere or
@@ -160,8 +160,7 @@ There is no command for it. Remove its grids yourself:
 
 You can also delete grids in the list on the admin screen. It shows the names that the grids got in the prefabs, which
 often aren't the ids of the structures, and one click also removes what is connected to the grid. Don't use "Remove
-owner" there, see [Factions and block
-limits](Where-clusters-appear-and-how-long-they-stay#factions-and-block-limits).
+owner" there, see [Factions and block limits](Clusters#factions-and-block-limits).
 
 ## Read the director's status
 
@@ -198,7 +197,7 @@ All of these numbers can be changed under `Director` in the settings. The ones h
 **What to expect.** With the director on, a player on a planet gets a first result within about half a minute after the
 start: a cluster, or an open attempt with a retry. If the area is full already, for example after a restart, nothing
 comes until there is room. What comes after that is under [Where and when clusters
-appear](Where-clusters-appear-and-how-long-they-stay#where-and-when-clusters-appear).
+appear](Clusters#where-and-when-clusters-appear).
 
 **`last: the area is full (12 of 10)`** in `/sy diagnostics` counts live clusters and also those that ended a short time
 ago, whoever placed them. So it can show in a place where hardly any cluster is left. The first line of
