@@ -43,8 +43,8 @@ One of them is for you:
 
 ### Messages about grids
 
-`… not spawned: …` and the reasons in it come only with debug on, in the world log. For a cluster placed by command the
-first reason is also in the answer. The other messages always come.
+`… not spawned: …` and the reasons in it come only with debug on, in the world log. For a cluster placed with
+`/sy theme`, `/sy structure` or `/sy repeat` the first reason is also in the answer. The other messages always come.
 
 | Message | What it means | What to do |
 | --- | --- | --- |

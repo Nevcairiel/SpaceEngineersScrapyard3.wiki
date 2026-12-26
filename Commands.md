@@ -5,6 +5,7 @@ nobody else sees them in the chat. Only an admin can use them.
 | Command | What it is for |
 | --- | --- |
 | `/sy content` | Lists the content mods, with the ids of all themes and structures |
+| `/sy spawn` | [Place a cluster around a random player](#place-a-cluster-around-a-random-player) |
 | `/sy theme`, `/sy structure` | [Place a cluster](#place-a-cluster) |
 | `/sy clusters`, `/sy repeat` | [List the clusters](#list-and-repeat-clusters) near you, or place one of them again |
 | `/sy director` | [See how you stand](#read-the-directors-status), or switch the director on and off |
@@ -34,7 +35,8 @@ If no theme or structure has the id, the answer lists up to ten that are there. 
 in the content, the answer says which.
 
 **Long answers.** An answer that is too long for one message comes in several. If a single line is still too long, it
-ends in `…`. A command that gets no answer at all may be too long itself. That only happens with about 2000 letters.
+ends in `…`. A command that gets no answer at all may be too long itself, which only happens with about 2000 letters.
+Only `/sy spawn` is silent when it works.
 
 **The time in front of an answer** is a setting of the game for all chat. `/timestamp off` and `/timestamp on` change
 it, for you only.
@@ -53,6 +55,27 @@ These are about Scrapyard itself:
 | `the director is not running in this session` | Only the director failed to start. The log of the server says why, as above |
 | `Errors found. /sy errors for details, /sy content for mods.` | It shows when an admin joins a world whose content or settings had errors at the load. Mere warnings don't cause it. `/sy errors` lists each one with its mod, its file and what to do |
 
+## Place a cluster around a random player
+
+`/sy spawn` places one cluster the way they also [come by themselves](Clusters#where-and-when-clusters-appear): with a
+random theme that suits the planet, between 2.5 km and 10 km away, and clear of players, grids and safe zones. It is
+handy for a test and to fill a new world. If you are alone, it always comes around you.
+
+- Nobody has to have travelled, the chance doesn't matter, and there is no pause to wait for. It also works while the
+  director is off.
+- **You get no answer when it works.** `/sy clusters` shows what came near you. With several players it can stand around
+  another one: `/sy clusters within 200000` looks further, and `/sy diagnostics` has the last cluster of each player.
+- Type it again as soon as the cluster stands.
+- The limit of clusters in an area counts here too. To fill a planet, travel on in between.
+- For the player it comes to, it counts as if it had come by itself: they have to travel again for the next one.
+
+| Answer | What it means and what to do |
+| --- | --- |
+| `a cluster is still being placed. Try again when it stands` | Only one is placed at a time, also when the director has begun it. Wait some seconds |
+| `no player is alive on a planet and outside a safe zone` | Only such a player can get a cluster |
+| `the area is full: 10 clusters within 15000 m are the limit. Travel on to place more`, or `the area around every player is full: …` | There are enough clusters around the player. The second answer comes with several players, if it is so for each of them. The limit is `Director.MaxClustersPerArea` |
+| `not placed: …` | No place was found, or the cluster couldn't be built, for [the reason given](Logs-and-messages#messages-about-the-search-for-a-place). Try again: the next one looks at other places, mostly with another theme |
+
 ## Place a cluster
 
 ```text
@@ -69,9 +92,9 @@ brackets can be left out.
 - **`seed <number>`** repeats the choices made by chance, such as which shed comes and where. Without it they are new
   each time.
 
-**A command looks only at the ground.** Unlike the director it doesn't keep away from players, bases or safe zones, and
-grids that come up inside something can damage it. Other grids of a theme can also land around you. So choose a place
-with a few hundred metres of free ground.
+**These two look only at the ground.** Unlike the director and `/sy spawn` they don't keep away from players, bases or
+safe zones, and grids that come up inside something can damage it. Other grids of a theme can also land around you. So
+choose a place with a few hundred metres of free ground.
 
 - From the cockpit of a large ship "ahead" counts from the cockpit, so the main grid can come inside the ship. Give a
   place instead, or get out first.
@@ -147,15 +170,16 @@ place](#place-a-cluster) to get a second one. The loot is drawn anew.
 /sy structure "<id>" seed 110 at <x> <y> <z>
 ```
 
-If you placed it with a command, all of that is in the first answer you got. Otherwise it is in the [world
-log](Logs-and-messages#logs), but only if `/sy debug on` was set before the cluster came. Turning it on later helps
-for new clusters only.
+If you placed it with one of these two or with `/sy repeat`, all of that is in the first answer you got. Otherwise it is
+in the [world log](Logs-and-messages#logs), but only if `/sy debug on` was set before the cluster came. Turning it on
+later helps for new clusters only.
 
 ## Remove a cluster
 
 There is no command for it. Remove its grids yourself:
 
-1. Find it with `/sy clusters` and go there. If you placed it by command, the place is in the first answer you got.
+1. Find it with `/sy clusters` and go there. If you placed it with `/sy theme`, `/sy structure` or `/sy repeat`, the
+   place is in the first answer you got.
 2. Turn on the creative tools on the admin screen (Alt + F10).
 3. Aim at one grid after the other and press Ctrl + X, which cuts it out of the world. The grids of a cluster have the
    faction of the content mod as their owner. Fences and other parts without a terminal have no owner.

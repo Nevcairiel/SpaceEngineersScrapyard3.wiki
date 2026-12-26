@@ -25,6 +25,8 @@ them under [`Director`](All-settings#director) in [the settings](Settings#the-se
   difference.
 - **After a cluster came for a player they get no new one for two minutes** (`Director.SpawnCooldownTicks`). This is for
   servers with a raised speed limit, where players soon travel far. Raise it if clusters come too fast.
+- **An admin can call one at once** with [`/sy spawn`](Commands#place-a-cluster-around-a-random-player), without
+  travel, chance and pause. The limit of the area still counts.
 - **Only the player's own body counts,** not a ship they steer from afar.
 - **A player whom the game gives a new identity counts as new** and gets a free cluster again. That happens at each
   respawn in a world with permanent death. It also happens when the game removes the identity of a player who was away
@@ -43,9 +45,9 @@ short hitch. That is normal. The containers are filled a few ticks after the las
 **If the server stops while a cluster is being placed,** the missing grids don't come later. If it stops in the short
 time before the containers are filled, those that are left stay as the author saved them. The same holds if you load a
 save that was made in such a moment. A save while the world goes on does no harm. To stop without this, switch the
-director off with `/sy director off` and wait until `/sy director` shows `0 active jobs`, until each cluster placed by
-command has given its [second answer](Commands#place-a-cluster), and until no line of `/sy clusters` has `[loot
-due]`.
+director off with `/sy director off` and wait until `/sy director` shows `0 active jobs`, until each cluster placed with
+`/sy theme`, `/sy structure` or `/sy repeat` has given its [second answer](Commands#place-a-cluster), and until no
+line of `/sy clusters` has `[loot due]`.
 
 **To have no loot,** set `Loot.ContainersPerTick` to 0. From the next load of the world Scrapyard then puts nothing into
 the containers of new clusters. What the author saved in them stays there.
@@ -66,8 +68,8 @@ cluster stand, up to 2.5 m beside them. `Spawn.ClearTrees` turns that off.
 
 1. Switch the director off with `/sy director off`. A cluster that is being placed while the planet goes can end up in
    the middle of the world.
-2. Wait until `/sy director` shows `0 active jobs`, and until each cluster that somebody placed by command has given its
-   [second answer](Commands#place-a-cluster).
+2. Wait until `/sy director` shows `0 active jobs`, and until each cluster that somebody placed with `/sy theme`,
+   `/sy structure` or `/sy repeat` has given its [second answer](Commands#place-a-cluster).
 3. Remove the clusters on this planet if you don't want to keep them. They stay in the world and in the list without the
    planet.
 4. Delete the planet and turn the director on again with `/sy director on`.

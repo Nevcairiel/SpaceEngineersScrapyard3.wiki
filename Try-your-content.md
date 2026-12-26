@@ -92,7 +92,9 @@ A command places the theme you name, whatever its `Weight`. To see that it also 
 3. For the next one travel 6 km. It comes with a chance of 60 %, and not within two minutes of the last. To speed that
    up in your test world, type `/sy settings Director.SpawnChancePerTrigger 1` and
    `/sy settings Director.TravelDistanceTrigger 1000`, and load the world again.
-4. `/sy diagnostics` shows how often each theme came and how often it was tried. If yours is tried and rarely comes, or
+4. Or don't wait at all: [`/sy spawn`](Commands#place-a-cluster-around-a-random-player) picks a theme and a place as
+   the director does, without travel and chance. Type it again as soon as the cluster stands.
+5. `/sy diagnostics` shows how often each theme came and how often it was tried. If yours is tried and rarely comes, or
    none comes at all, its anchor [finds no even ground](Structures#how-even-the-ground-must-be).
 
 ## When a changed prefab is ignored

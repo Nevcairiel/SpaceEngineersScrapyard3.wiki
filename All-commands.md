@@ -22,6 +22,20 @@ Examples:
 /sy help
 ```
 
+## /sy spawn
+
+Places a cluster around a random player, as the director would. Travel, the chance and the pauses don't count, and it works while the director is off. It answers only if something goes wrong.
+
+```text
+/sy spawn
+```
+
+Examples:
+
+```text
+/sy spawn
+```
+
 ## /sy theme
 
 Places a whole cluster from a theme. The answer has everything that is needed to place the same cluster again.
